@@ -130,13 +130,19 @@
   inset: 0;
   background: #000000;
   opacity: 0;
-  z-index: 4;
+  z-index: 9;
   pointer-events: none;
-  transition: opacity 150ms ease;
+  transition: opacity 240ms ease;
 }
 
 .aa-fade-veil.is-dark {
   opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aa-fade-veil {
+    transition: none;
+  }
 }
 
 .aa-confetti-layer {

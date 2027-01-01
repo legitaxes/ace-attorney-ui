@@ -831,14 +831,31 @@ function renderBeat(index) {
     }
   };
 
-  // Testimony exit 320ms dark fade
-  if (beat.transition_fade) {
+  // Witness Testimony Exit Fade: hide dialogue box, fade full stage to black (~240ms),
+  // hold brief dark breath (~100ms) while swapping camera/HUD, fade back in (~240ms),
+  // and ONLY start typing the next dialogue once the fade-in finishes.
+  const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (beat.transition_fade && !reducedMotion) {
+    els.dialogueWrap.hidden = true;
     els.fadeVeil.classList.add("is-dark");
     schedule(() => {
-      applyScene();
-      els.fadeVeil.classList.remove("is-dark");
-    }, 150);
+      // Swap scene & HUD under cover of darkness without starting text yet
+      currentScene = { camera: beat.camera, speaker: beat.speaker, pose: beat.pose };
+      drawStage(currentScene);
+      els.testimonyBadge.hidden = !beat.testimony_badge;
+      els.keycapHud.hidden = true;
+      els.chevPrev.hidden = true;
+      els.evPopup.hidden = true;
+      renderPenaltyGauge(Boolean(beat.gauge_visible), 0);
+      schedule(() => {
+        els.fadeVeil.classList.remove("is-dark");
+        schedule(() => {
+          applyScene();
+        }, 240);
+      }, 100);
+    }, 240);
   } else {
+    els.fadeVeil.classList.remove("is-dark");
     applyScene();
   }
 }

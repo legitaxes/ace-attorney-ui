@@ -57,7 +57,7 @@ Every character supports **21 poses** (13 active + 8 resting closed-mouth `*_idl
 ### 1.4 Transition Grammar
 - **Normal dialogue turns:** Instant hard cuts (`cut`, `0ms` crossfade). Never crossfade between benches.
 - **Dramatic interruptions & power-plays:** `260ms` horizontal motion-blur whip-pan (`pan_left` / `pan_right`) across courtroom walls/pillars before snapping onto the target bench.
-- **Testimony exit:** Brief dark stage dip (`transition_fade: true`, ~`320ms`: `140ms` fade to black → swap scene at midpoint → `180ms` fade in) paired with `bgm: "stop"`.
+- **Testimony exit fade (`transition_fade: true`):** Right after the witness finishes their final green Witness Testimony statement, cut `bgm_moderato` (`bgm: "stop"`), hide the dialogue box, fade the full courtroom viewport smoothly to black (~`240ms`, covering the stage & `Testimony` pill), hold a brief `~100ms` dark breath while swapping to the post-testimony camera (`judge`/`prosecution`/`defense`) and clearing `testimony_badge: false`, then fade back in (~`240ms`) **before** revealing the dialogue box and typing the next line (instant swap under `prefers-reduced-motion`).
 - **Shocks, contradictions, desk slams, gavel strikes:** `110ms` white impact flash + `240ms` damped screen shake (`±8px`).
 
 ---

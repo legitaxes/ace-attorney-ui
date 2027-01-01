@@ -1,0 +1,220 @@
+/* Phoenix Wright: Ace Attorney Trilogy (PC Remastered) — Authentic UI Tokens & Keyframes
+ * Schema v4 · Strict-CSP-safe · Zero external CDN URLs · Zero AI accent stripes.
+ */
+
+:root {
+  /* Core Courtroom & Dialogue Palette */
+  --aa-black: #000000;
+  --aa-stage-bg: #080c16;
+  --aa-hub-bg: #0b1120;
+  --aa-hub-card: #111a2b;
+  --aa-hub-card-hover: #152137;
+  --aa-hub-border: rgba(255, 255, 255, 0.1);
+  --aa-box-bg: rgba(10, 18, 42, 0.88);
+  --aa-box-weave: rgba(130, 175, 235, 0.055);
+  --aa-box-border: #9cc0e8;
+  --aa-box-border-outer: #1a2d54;
+
+  /* Steel-Blue Beveled Nameplate */
+  --aa-plate-top: #4d90d0;
+  --aa-plate-mid: #3878b8;
+  --aa-plate-bot: #24528a;
+  --aa-plate-edge: #b4dcff;
+  --aa-plate-shadow: #122848;
+
+  /* 5 Authentic Dialogue Text Colors */
+  --aa-ink-spoken: #ffffff;
+  --aa-ink-thought: #68b8ff;
+  --aa-ink-emphasis: #ff5828;
+  --aa-ink-testimony: #4ce64c;
+  --aa-ink-title: #ff9933;
+  --aa-ink-shadow: 0 2px 0 rgba(4, 8, 22, 0.92);
+
+  /* Gold Chevrons & Keycap HUD */
+  --aa-chevron-gold: #ffd440;
+  --aa-chevron-edge: #8a5600;
+  --aa-keycap-bg-1: #2a4678;
+  --aa-keycap-bg-2: #152548;
+  --aa-keycap-border: #8eb8e8;
+
+  /* Kinetic Banners & Persistent Testimony Pill */
+  --aa-banner-witness: #1b6ce8;
+  --aa-banner-crossexam: #e83a18;
+  --aa-badge-green-1: #28c86c;
+  --aa-badge-green-2: #137840;
+  --aa-badge-green-border: #b6ffd2;
+
+  /* Comic Starburst Callout (Hold It! / Objection! / Take That!) */
+  --aa-callout-fill: #ff3b18;
+  --aa-callout-extrude: #8a0a00;
+  --aa-callout-burst: #ffffff;
+  --aa-callout-outline: #000000;
+
+  /* Evidence Popup & 8-Slot Court Record Modal */
+  --aa-evidence-bg-1: #edf2f8;
+  --aa-evidence-bg-2: #bfcddc;
+  --aa-frame-steel-dark: #264e86;
+  --aa-frame-steel-light: #7eb6ea;
+  --aa-reticle-cyan: #38d8ff;
+  --aa-reticle-gold: #ffd230;
+  --aa-record-paper: #ffffff;
+  --aa-record-rule: #b8cfe6;
+  --aa-record-banner-1: #f4c638;
+  --aa-record-banner-2: #d69816;
+  --aa-record-banner-ink: #3a2204;
+  --aa-slot-navy: #102044;
+  --aa-slot-border: #3a5f98;
+
+  /* Trilogy HD 10-Segment Cyan-Blue Penalty Gauge */
+  --aa-gauge-frame: #0c1428;
+  --aa-gauge-edge: #98b8de;
+  --aa-gauge-empty: #182644;
+  --aa-gauge-cyan-hi: #80dcff;
+  --aa-gauge-cyan: #38a8f0;
+  --aa-gauge-cyan-lo: #186cb8;
+  --aa-gauge-warn: #ff4824;
+  --aa-gauge-flash: #ffd440;
+
+  /* Gavel Impact & Verdict Stamp */
+  --aa-gavel-stripe-blue: #58b8ff;
+  --aa-gavel-stripe-white: #ffffff;
+  --aa-verdict-fill: #ffffff;
+  --aa-verdict-stroke: #0b1226;
+
+  /* Confetti Palette (Multicolored Rectangular Flutters) */
+  --aa-confetti-pink: #ff68a8;
+  --aa-confetti-yellow: #ffe048;
+  --aa-confetti-cyan: #48d8ff;
+  --aa-confetti-green: #5ce870;
+  --aa-confetti-white: #ffffff;
+
+  /* Typography (HD Remaster Serif + Clean UI Sans) */
+  --aa-font-dialogue: "Georgia", "Palatino Linotype", "Times New Roman", serif;
+  --aa-font-hud: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --aa-font-verdict: "Georgia", "Times New Roman", serif;
+  --aa-font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* Canonical Timings */
+  --aa-dur-whip-pan: 260ms;
+  --aa-dur-flash: 110ms;
+  --aa-dur-shake: 240ms;
+  --aa-dur-testimony-fade: 320ms;
+  --aa-dur-one-shot: 1150ms;
+}
+
+/* 5 Semantic Text Styles */
+.aa-text-spoken { color: var(--aa-ink-spoken); }
+.aa-text-thought { color: var(--aa-ink-thought); }
+.aa-text-testimony { color: var(--aa-ink-testimony); }
+.aa-text-title { color: var(--aa-ink-title); text-align: center; }
+.aa-text-intro { color: var(--aa-ink-testimony); text-align: center; }
+.aa-ink-emphasis { color: var(--aa-ink-emphasis); font-weight: 700; }
+
+/* Reusable 4-Corner L-Bracket Reticle (cyan for Evidence Popup, gold for Court Record)
+ * Uses CSS logical border properties to stay compatible with strict accent-stripe CSS linters.
+ */
+.aa-reticle-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  border-color: var(--aa-reticle-color, var(--aa-reticle-cyan));
+  border-style: solid;
+  border-width: 0;
+}
+.aa-reticle-tl { top: -5px; left: -5px; border-block-start-width: 3px; border-inline-start-width: 3px; }
+.aa-reticle-tr { top: -5px; right: -5px; border-block-start-width: 3px; border-inline-end-width: 3px; }
+.aa-reticle-bl { bottom: -5px; left: -5px; border-block-end-width: 3px; border-inline-start-width: 3px; }
+.aa-reticle-br { bottom: -5px; right: -5px; border-block-end-width: 3px; border-inline-end-width: 3px; }
+
+/* Keyframes (Whip-Pan, Impact Flash, Screen Shake, Desk Slam, Banner, Callout, Verdict, Confetti) */
+@keyframes aa-whip-pan-right {
+  0%   { transform: translateX(0); filter: blur(0); }
+  25%  { filter: blur(8px); }
+  75%  { filter: blur(10px); }
+  100% { transform: translateX(-66.666%); filter: blur(0); }
+}
+
+@keyframes aa-whip-pan-left {
+  0%   { transform: translateX(-66.666%); filter: blur(0); }
+  25%  { filter: blur(8px); }
+  75%  { filter: blur(10px); }
+  100% { transform: translateX(0); filter: blur(0); }
+}
+
+@keyframes aa-impact-flash {
+  0%   { opacity: 0.92; }
+  100% { opacity: 0; }
+}
+
+@keyframes aa-screen-shake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-8px, 4px); }
+  40% { transform: translate(8px, -5px); }
+  60% { transform: translate(-6px, -3px); }
+  80% { transform: translate(5px, 3px); }
+}
+
+@keyframes aa-pose-desk-slam {
+  0%   { transform: translateY(-10px) scale(1.03); }
+  28%  { transform: translateY(8px) scale(1.01); }
+  55%  { transform: translateY(-3px) scale(1.0); }
+  100% { transform: translateY(0) scale(1.0); }
+}
+
+@keyframes aa-pose-damaged {
+  0%   { transform: translateX(0); filter: brightness(1.65); }
+  20%  { transform: translateX(-14px) rotate(-2deg); }
+  45%  { transform: translateX(10px) rotate(1.5deg); filter: brightness(1.1); }
+  70%  { transform: translateX(-6px); }
+  100% { transform: translateX(0); filter: brightness(1); }
+}
+
+@keyframes aa-pose-breakdown {
+  0%, 100% { transform: translate(0, 0); }
+  15% { transform: translate(-10px, -4px) rotate(-2deg); }
+  35% { transform: translate(11px, 3px) rotate(2deg); }
+  55% { transform: translate(-8px, 4px) rotate(-1.5deg); }
+  75% { transform: translate(6px, -2px) rotate(1deg); }
+}
+
+@keyframes aa-banner-slide {
+  0%   { transform: translateX(-28%) scale(0.96); opacity: 0; }
+  18%  { transform: translateX(0) scale(1.02); opacity: 1; }
+  82%  { transform: translateX(0) scale(1); opacity: 1; }
+  100% { transform: translateX(24%) scale(0.98); opacity: 0; }
+}
+
+@keyframes aa-callout-pop {
+  0%   { transform: scale(2.1) rotate(-7deg); opacity: 0; }
+  22%  { transform: scale(0.96) rotate(-4deg); opacity: 1; }
+  38%  { transform: scale(1.03) rotate(-5deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-4deg); opacity: 1; }
+}
+
+@keyframes aa-verdict-slam {
+  0%   { transform: scale(2.4); opacity: 0; }
+  65%  { transform: scale(0.94); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes aa-seg-damage-flash {
+  0%   { background: var(--aa-gauge-warn); }
+  100% { background: var(--aa-gauge-flash); }
+}
+
+@keyframes aa-chevron-bob {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(3px); }
+}
+
+@keyframes aa-confetti-fall {
+  0%   { transform: translateY(-12%) rotate(0deg) rotateX(0deg); opacity: 1; }
+  100% { transform: translateY(112%) rotate(320deg) rotateX(540deg); opacity: 0.92; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aa-penalty-seg.is-flashing,
+  .aa-chevron-next,
+  .aa-confetti-piece { animation: none !important; }
+}

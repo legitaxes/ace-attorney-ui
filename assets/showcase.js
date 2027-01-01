@@ -114,6 +114,7 @@ const MINI_TRIAL = [
     text: "I checked compose.yaml at 1:00 PM sharp, pal! There was no healthcheck anywhere!",
     text_style: "testimony",
     testimony_badge: true,
+    cross_exam_active: false,
     banner: "witness",
     sfx: "testimony_start",
     bgm: "bgm_moderato",
@@ -139,6 +140,7 @@ const MINI_TRIAL = [
     text: "(That story has more holes than a bad firewall. Time to press him!)",
     text_style: "thought",
     testimony_badge: true,
+    cross_exam_active: true,
     gauge_visible: true,
     banner: "crossexam",
     sfx: "testimony_start",
@@ -154,6 +156,7 @@ const MINI_TRIAL = [
     text_style: "spoken",
     emphasis_terms: ["compose.yaml, line 42"],
     testimony_badge: true,
+    cross_exam_active: true,
     gauge_visible: true,
     transition: "pan_left",
     shake: true,
@@ -170,6 +173,7 @@ const MINI_TRIAL = [
     text_style: "spoken",
     emphasis_terms: ["Updated Autopsy Report", "three hours"],
     testimony_badge: true,
+    cross_exam_active: true,
     gauge_visible: true,
     evidence_ref: "ev_autopsy",
     evidence_popup_side: "left",
@@ -189,6 +193,7 @@ const MINI_TRIAL = [
     text_style: "spoken",
     emphasis_terms: ["Turn your thinking around"],
     testimony_badge: true,
+    cross_exam_active: true,
     gauge_visible: true,
     sfx: "realization",
     bgm: "bgm_truth",
@@ -203,6 +208,7 @@ const MINI_TRIAL = [
     text_style: "spoken",
     emphasis_terms: ["Paris time", "Victim's Passport"],
     testimony_badge: true,
+    cross_exam_active: true,
     gauge_visible: true,
     callout: "TAKE THAT!",
     evidence_ref: "ev_passport",
@@ -262,10 +268,12 @@ const els = {
   nameplate: document.getElementById("aa-nameplate"),
   dialogueText: document.getElementById("aa-dialogue-text"),
   keycapHud: document.getElementById("aa-keycap-hud"),
+  hudPress: document.getElementById("hud-press"),
+  hudPresent: document.getElementById("hud-present"),
+  btnRecPresent: document.getElementById("btn-rec-present"),
   chevPrev: document.getElementById("aa-chevron-prev"),
   chevNext: document.getElementById("aa-chevron-next"),
-  beatCounter: document.getElementById("aa-beat-counter"),
-  bgmIndicator: document.getElementById("aa-bgm-indicator"),
+  caseTitle: document.getElementById("aa-case-title"),
   recordModal: document.getElementById("aa-record-modal"),
   recThumb: document.getElementById("aa-rec-thumb"),
   recName: document.getElementById("aa-rec-name"),
@@ -282,6 +290,7 @@ const els = {
 let beatIdx = 0;
 let penaltyHp = 10;
 let selectedEvidenceIdx = 0;
+let crossExamActive = false;
 let typewriterTimer = null;
 let pendingTimers = [];
 let currentScene = { camera: "intro_black", speaker: "narrator", pose: "idle" };
@@ -738,7 +747,6 @@ function typeDialogue(beat) {
 }
 
 function updateBgmLabel(track) {
-  els.bgmIndicator.textContent = track && track !== "stop" ? `BGM: ${track.replace("bgm_", "")}` : "BGM: Silent";
   els.bgmButtons.querySelectorAll("button").forEach((btn) => {
     btn.classList.toggle("is-active", btn.dataset.bgm === track);
   });
@@ -748,7 +756,6 @@ function renderBeat(index) {
   clearTimers();
   beatIdx = ((index % MINI_TRIAL.length) + MINI_TRIAL.length) % MINI_TRIAL.length;
   const beat = MINI_TRIAL[beatIdx];
-  els.beatCounter.textContent = `Beat ${beatIdx + 1} / ${MINI_TRIAL.length}`;
 
   if (beat.stop_loop_sfx) audio.stopLoopSfx();
   if (beat.bgm) {
@@ -761,9 +768,19 @@ function renderBeat(index) {
     currentScene = { camera: beat.camera, speaker: beat.speaker, pose: beat.pose };
     drawStage(currentScene);
 
+    const inCrossExam = Boolean(beat.cross_exam_active);
+    crossExamActive = inCrossExam;
     els.testimonyBadge.hidden = !beat.testimony_badge;
-    els.keycapHud.hidden = !beat.testimony_badge;
-    els.chevPrev.hidden = !beat.testimony_badge;
+    // During initial Witness Testimony, show only [Esc] Record + forward >>;
+    // lock & hide [Q] Press, [Tab] Present, << back chevron, and Court Record Present until Cross-Examination begins.
+    els.keycapHud.hidden = !beat.testimony_badge && !inCrossExam;
+    els.hudPress.hidden = !inCrossExam;
+    els.hudPress.disabled = !inCrossExam;
+    els.hudPresent.hidden = !inCrossExam;
+    els.hudPresent.disabled = !inCrossExam;
+    els.btnRecPresent.hidden = !inCrossExam;
+    els.btnRecPresent.disabled = !inCrossExam;
+    els.chevPrev.hidden = !inCrossExam;
     renderPenaltyGauge(Boolean(beat.gauge_visible), 0);
 
     // Alternating Evidence Popup (always opposite speaker's head)
@@ -902,6 +919,7 @@ function renderCasesHub() {
     card.append(thumb, body);
     card.addEventListener("click", () => {
       els.casesHub.hidden = true;
+      if (els.caseTitle) els.caseTitle.textContent = item.title;
       audio.playSfx("evidence_added");
       penaltyHp = 10;
       renderBeat(0);
@@ -1055,17 +1073,12 @@ document.getElementById("btn-restart").addEventListener("click", async () => {
   renderBeat(0);
 });
 
-document.getElementById("btn-record").addEventListener("click", () => {
-  renderCourtRecord();
-  els.recordModal.hidden = !els.recordModal.hidden;
-  audio.playSfx("evidence_present");
-});
-
 document.getElementById("btn-rec-close").addEventListener("click", () => {
   els.recordModal.hidden = true;
 });
 
 document.getElementById("btn-rec-present").addEventListener("click", async () => {
+  if (!crossExamActive) return;
   await audio.unlock();
   els.recordModal.hidden = true;
   const ev = EVIDENCE_ITEMS[selectedEvidenceIdx];
@@ -1089,11 +1102,13 @@ document.getElementById("btn-cases-close").addEventListener("click", () => {
 });
 
 document.getElementById("hud-press").addEventListener("click", () => {
+  if (!crossExamActive) return;
   triggerCallout("HOLD IT!");
   audio.playSfx("hold_it_defender");
 });
 
 document.getElementById("hud-present").addEventListener("click", () => {
+  if (!crossExamActive) return;
   renderCourtRecord();
   els.recordModal.hidden = false;
   audio.playSfx("evidence_present");
@@ -1118,11 +1133,24 @@ els.btnMuteBgm.addEventListener("click", () => {
 
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
-    els.recordModal.hidden = true;
-    els.casesHub.hidden = true;
+    if (!els.recordModal.hidden || !els.casesHub.hidden) {
+      els.recordModal.hidden = true;
+      els.casesHub.hidden = true;
+    } else if (!els.keycapHud.hidden) {
+      renderCourtRecord();
+      els.recordModal.hidden = false;
+    }
+  } else if ((e.key === "q" || e.key === "Q") && crossExamActive) {
+    triggerCallout("HOLD IT!");
+    audio.playSfx("hold_it_defender");
+  } else if (e.key === "Tab" && crossExamActive) {
+    e.preventDefault();
+    renderCourtRecord();
+    els.recordModal.hidden = false;
+    audio.playSfx("evidence_present");
   } else if (e.key === "ArrowRight") {
     renderBeat(beatIdx + 1);
-  } else if (e.key === "ArrowLeft") {
+  } else if (e.key === "ArrowLeft" && crossExamActive) {
     renderBeat(beatIdx - 1);
   }
 });

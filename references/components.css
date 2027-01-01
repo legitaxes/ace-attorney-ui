@@ -3,8 +3,27 @@
  */
 
 /* ==========================================================================
-   1. 16:9 6-Layer Courtroom Stage
+   1. Minimal Case Viewport Header & 16:9 6-Layer Courtroom Stage
    ========================================================================== */
+.aa-stage-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 2px 0 8px;
+}
+
+.aa-stage-case-title {
+  margin: 0;
+  font-family: var(--aa-font-hud);
+  font-size: 16px;
+  font-weight: 700;
+  color: #f3f6fc;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .aa-stage {
   position: relative;
   width: 100%;

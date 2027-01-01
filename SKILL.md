@@ -31,8 +31,9 @@ Do **not** turn an Ace Attorney courtroom into a dark SaaS modal with glowing ca
 3. **Foreground Oak Bench (`backgrounds/bench_*`):** Transparent foreground wooden desk (`bench_defense`, `bench_prosecution`, `bench_judge`, `bench_witness`, `bench_counsel`) layered **in front of** the character sprite so hands slam onto the desk and torsos sit naturally behind oak woodwork.
 4. **Stage FX Layer:** White impact flash (`110ms`), anime speedlines, 320ms testimony-exit dark fade veil (`transition_fade: true`), and multicolored rectangular victory confetti (pink `#FF68A8`, yellow `#FFE048`, cyan `#48D8FF`, green `#5CE870`, white `#FFFFFF`).
 5. **Courtroom HUD & Overlays:**
-   - Top-left slanted emerald `Testimony` pill (`#1FA85A`) pinned throughout Testimony & Cross-Examination.
-   - Top-right 10-segment slanted cyan-blue Penalty Gauge (`#38A8F0`, `skewX(-18deg)`) sliding in when Cross-Examination begins; flashing amber/red (`#FF4824` ↔ `#FFD440`) on `damage`.
+   - Top-left slanted emerald `Testimony` pill (`#1FA85A`) pinned throughout both Witness Testimony and Cross-Examination.
+   - Top-right 10-segment slanted cyan-blue Penalty Gauge (`#38A8F0`, `skewX(-18deg)`) sliding in **only when Cross-Examination begins** (`cross_exam_active: true`, `gauge_visible: true`); flashing amber/red (`#FF4824` ↔ `#FFD440`) on `damage`.
+   - **Witness Testimony vs. Cross-Examination HUD Lock:** During initial **Witness Testimony** (`testimony_badge: true`, `cross_exam_active: false`), players MUST listen through the testimony — show **only** forward `>>` advance and `[Esc] Record`, and **hide/disable** `[Q] Press`, `[Tab] Present`, `<<` previous-statement navigation, and Court Record evidence presentation. Unlock Press, Present, `<<` / `>>`, and the Penalty Gauge only once Cross-Examination begins (`cross_exam_active: true`).
    - Alternating corner Evidence Popup (square light-grey tile + steel-blue double border + 4 bright cyan `#38D8FF` L-bracket reticles) — **always opposite the speaker's head** (`left` for Prosecution, `right` for Defense).
    - Kinetic horizontal slide banners (`Witness Testimony` cobalt `#1B6CE8`, `Cross-Examination` red-orange `#E83A18`), spiky comic starburst callouts (`HOLD IT!`, `OBJECTION!`, `TAKE THAT!`), and two-beat Verdict Slam (`"Not"` left → `550ms` → `"Guilty"` right).
 6. **Dialogue Box & Modals:** Translucent dark-navy micro-weave panel (`rgba(10, 18, 42, 0.88)`) with `1px` silver borders (`#9CC0E8`), beveled steel-blue nameplate (hidden on `intro_stamp` and silent verdict slams), gold `<<` / `>>` chevrons, beveled keycap HUD (`[Q] Press`, `[Tab] Present`, `[Esc] Record`), 8-slot Court Record modal (hexagonal tab, gold banner, 3 ruled notebook lines, 8 dark-navy slots with 4 gold `#FFD230` L-bracket reticles), and visual **Case Select Landing Hub**.
@@ -93,8 +94,9 @@ Audio timing drives Ace Attorney's emotional punch as much as the visuals. Drop 
 
 ---
 
-## 4. Visual Case Select Landing Hub & Pluggable Asset Packs
+## 4. Minimal Chrome, Case Viewport Header & Pluggable Asset Packs
 
+- **Zero-Clutter Outer Header & Case Viewport Header:** Never clutter the outer top bar with Prosecutor/Witness cast pills, Court Record buttons, Ledger buttons, or Asset Pack buttons. Keep the outer top bar minimal (App Brand left; primary CTA + Close right). Place the **Case Title** inside the **case viewport header** directly above the 16:9 stage (`← Cases` + Case Title only — no Prosecutor/Witness badge). Keep Court Record access inside the courtroom's in-stage keycap HUD (`[Tab] Present` / `[Esc] Record`) rather than duplicating it in the header.
 - **Case Select Landing Hub:** 2-column dark courtroom grid (`#0b1120` canvas, `#111a2b` cards, zero colored left-edge stripes) featuring unobstructed `2:1` auto-cropped thumbnails over the `wide` courtroom backdrop showing the case's unique Witness + Prosecutor pairing, paired with search, 4-segment verdict filters, and clean status pills.
 - **Pluggable ZIP Asset Packs (Schema v4, 396 slots):** Supports drop-in `.zip` packs with 5 base roles + 5 prosecutors + 5 witnesses (× 21 poses = 315 sprite slots), 14 backgrounds, 13 overlays, 42 SFX, and 12 BGM, with Court-Records & OST fuzzy matching and strict zero-XSS limits (`.svg` forbidden). See `references/asset-pack-spec.md`.
 
@@ -112,4 +114,6 @@ Audio timing drives Ace Attorney's emotional punch as much as the visuals. Drop 
 | Putting Evidence popup on the same side as the speaker | Always place opposite the speaker's head (`left` for Prosecution, `right` for Defense) |
 | Keeping BGM playing across `OBJECTION!` / `TAKE THAT!` | Cut BGM abruptly (`"stop"`, `20ms` click-free ramp) on impact before dropping the next tier |
 | Using `innerHTML`, inline `<script>`, inline `style=""`, CDN fonts, or `.svg` uploads | Tokenize text via DOM nodes, use CSS classes + `data-*`, self-host assets, block `.svg` in ZIP packs, respect `prefers-reduced-motion` |
+| Cluttering the outer header with Prosecutor/Witness badges, Court Record, Ledger, or Assets buttons | Keep the outer top bar minimal; put only `← Cases` + Case Title inside the case viewport header, and keep Court Record inside the in-stage keycap HUD |
+| Allowing Press (`[Q]`), Present (`[Tab]`), or `<<` during initial Witness Testimony | Lock & hide Press, Present, `<<`, and the Penalty Gauge while `cross_exam_active: false` (and on banner beats); allow only forward `>>` and `[Esc] Record` until Cross-Examination starts |
 | Adding colored `border-left` / `inset 3px 0 0` AI accent stripes | Use crisp full-perimeter `1px` borders, double steel-blue frames, and cyan/gold L-bracket reticles |

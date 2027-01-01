@@ -10,22 +10,15 @@
   <link rel="stylesheet" href="./showcase.css">
 </head>
 <body class="aa-demo-body">
-  <header class="aa-demo-topbar">
-    <div class="aa-demo-title-group">
-      <h1 class="aa-demo-title">Ace Attorney Trilogy Courtroom Showcase</h1>
-      <span class="aa-demo-badge" id="aa-beat-counter">Beat 1 / 12</span>
-      <span class="aa-demo-badge" id="aa-bgm-indicator">BGM: Silent</span>
-    </div>
-    <div class="aa-demo-actions">
-      <button type="button" class="aa-demo-btn" id="btn-cases">Case Select Hub</button>
-      <button type="button" class="aa-demo-btn" id="btn-record">Court Record</button>
-      <button type="button" class="aa-demo-btn" id="btn-mute-sfx">SFX: On</button>
-      <button type="button" class="aa-demo-btn" id="btn-mute-bgm">BGM: On</button>
-      <button type="button" class="aa-demo-btn is-primary" id="btn-next">Next Beat &rarr;</button>
-    </div>
-  </header>
-
   <main class="aa-demo-main">
+    <!-- Minimal Case Viewport Header (Back to Cases + Case Title ONLY; zero chrome clutter) -->
+    <header class="aa-stage-header">
+      <button type="button" class="aa-demo-btn" id="btn-cases">&larr; Cases</button>
+      <h1 class="aa-stage-case-title" id="aa-case-title">Turnabout Compose</h1>
+      <div class="aa-stage-header-spacer"></div>
+      <button type="button" class="aa-demo-btn is-primary" id="btn-next">Next Beat &rarr;</button>
+    </header>
+
     <section class="aa-stage" id="aa-stage" aria-label="Ace Attorney Courtroom Stage">
       <canvas class="aa-stage-canvas" id="aa-stage-canvas" width="960" height="540"></canvas>
       <div class="aa-pan-strip" id="aa-pan-strip" aria-hidden="true"></div>
@@ -75,7 +68,7 @@
         </div>
       </div>
 
-      <!-- 8-Slot Court Record Modal -->
+      <!-- 8-Slot Court Record Modal (opened via in-stage [Esc] Record / [Tab] Present) -->
       <div class="aa-record-backdrop" id="aa-record-modal" hidden role="dialog" aria-label="Court Record">
         <div class="aa-record-card">
           <div class="aa-record-tab">Evidence</div>
@@ -104,7 +97,7 @@
       <div class="aa-cases-grid" id="aa-cases-grid"></div>
     </section>
 
-    <!-- Interactive Controls: Choreography, SFX Soundboard & 12-Track BGM Escalation -->
+    <!-- Interactive Playground Controls below the courtroom viewport -->
     <section class="aa-demo-grid">
       <div class="aa-demo-panel">
         <div class="aa-demo-panel-head">
@@ -131,7 +124,10 @@
       <div class="aa-demo-panel">
         <div class="aa-demo-panel-head">
           <h2 class="aa-demo-panel-title">12-Track BGM Escalation Staircase</h2>
-          <button type="button" class="aa-demo-btn" data-bgm="stop">Hard Stop (20ms)</button>
+          <div class="aa-demo-btn-row">
+            <button type="button" class="aa-demo-btn" id="btn-mute-bgm">BGM: On</button>
+            <button type="button" class="aa-demo-btn" data-bgm="stop">Hard Stop (20ms)</button>
+          </div>
         </div>
         <div class="aa-demo-btn-row" id="aa-bgm-buttons"></div>
       </div>
@@ -139,6 +135,7 @@
       <div class="aa-demo-panel aa-demo-panel-wide">
         <div class="aa-demo-panel-head">
           <h2 class="aa-demo-panel-title">SFX Soundboard (WebAudio Synth · Strict Character Voice Pitch)</h2>
+          <button type="button" class="aa-demo-btn" id="btn-mute-sfx">SFX: On</button>
         </div>
         <div class="aa-demo-btn-row" id="aa-sfx-buttons"></div>
       </div>

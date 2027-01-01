@@ -63,6 +63,7 @@ When *Pursuit ~ Cornered* (`bgm_pursuit`) and *Pursuit ~ Cornered (Variation)* (
 
 ### 3.1 Witness Testimony (`text_style: "testimony"`)
 - **4–6 short, punchy 1-sentence green statements** (45–85 chars each) building a clear story from setup -> key detail -> **confident/smug capper** (`"The man who ran was, without a doubt, the defendant sitting right over there."`).
+- **Strictly read-only first pass (`cross_exam_active: false`):** During initial Witness Testimony, the player **cannot** Press (`[Q]`), Present Evidence (`[Tab]` / Court Record Present), or step backward (`<<`) — they must hear the entire testimony first. Only forward `>>` advance and `[Esc] Record` (inspection only) are available until the Judge cues Cross-Examination.
 - **Post-Testimony Beat (white text, `testimony_badge: false`, `bgm: "stop"`):**
   1. Judge asks one dry, practical follow-up question (`"Incidentally, why wasn't the phone working?"`).
   2. Prosecutor smoothly covers the gap and optionally admits a supporting exhibit (`<Exhibit> added to the Court Record.`).

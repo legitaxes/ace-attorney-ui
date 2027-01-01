@@ -2,7 +2,7 @@
 
 AI agent skill, strict-CSP CSS kit, WebAudio SFX/BGM engine, and 396-slot asset-pack spec for **Phoenix Wright: Ace Attorney Trilogy (PC Remastered)** courtroom UIs. Courtroom-only (no Investigation mode).
 
-https://github.com/user-attachments/assets/9d6f6cdd-3b77-4c19-ab17-ce010faeb161
+https://github.com/user-attachments/assets/716f3b56-9edd-4d28-ab0e-1e44844c9804
 
 ## Install as an AI Agent Skill
 

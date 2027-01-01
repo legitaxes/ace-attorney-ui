@@ -98,12 +98,22 @@ const MINI_TRIAL = [
     nameplate: "Judge",
     camera: "gavel",
     pose: "gavel",
-    text: "Order! Court is now in session for the trial of Turnabout Compose.",
+    text: "",
     text_style: "spoken",
-    transition: "flash_white",
+    hide_nameplate: true,
+    hide_dialogue_box: true,
     shake: true,
     sfx: "gavel",
     stop_loop_sfx: true,
+  },
+  {
+    speaker: "judge",
+    character_id: "judge",
+    nameplate: "Judge",
+    camera: "judge",
+    pose: "gavel",
+    text: "Court is now in session for the trial of Turnabout Compose.",
+    text_style: "spoken",
   },
   {
     speaker: "witness",
@@ -233,6 +243,41 @@ const MINI_TRIAL = [
     sfx: "damage",
   },
   {
+    speaker: "narrator",
+    nameplate: "",
+    camera: "wide",
+    pose: "idle",
+    text: "",
+    text_style: "spoken",
+    hide_nameplate: true,
+    hide_dialogue_box: true,
+    loop_sfx: "gallery_murmur",
+    bgm: "stop",
+  },
+  {
+    speaker: "judge",
+    character_id: "judge",
+    nameplate: "Judge",
+    camera: "gavel",
+    pose: "gavel",
+    text: "",
+    text_style: "spoken",
+    hide_nameplate: true,
+    hide_dialogue_box: true,
+    shake: true,
+    sfx: "gavel_triple",
+    stop_loop_sfx: true,
+  },
+  {
+    speaker: "judge",
+    character_id: "judge",
+    nameplate: "Judge",
+    camera: "judge",
+    pose: "gavel",
+    text: "Order! Order! Order in the court!",
+    text_style: "spoken",
+  },
+  {
     speaker: "judge",
     character_id: "judge",
     nameplate: "Judge",
@@ -242,7 +287,7 @@ const MINI_TRIAL = [
     text_style: "spoken",
     verdict_slam_parts: ["Not", "Guilty"],
     confetti: true,
-    sfx: "gavel_triple",
+    sfx: "gavel",
     bgm: "bgm_verdict",
   },
 ];
@@ -400,9 +445,8 @@ function runVerdictSlam(parts, onComplete) {
   els.verdictOverlay.replaceChildren();
   els.verdictOverlay.hidden = false;
   drawStage({ camera: "gavel", speaker: "judge", pose: "gavel" });
-  triggerFlash();
   triggerShake();
-  audio.playSfx("gavel_triple");
+  audio.playSfx("gavel");
 
   schedule(() => {
     drawStage({ camera: "judge", speaker: "judge", pose: "idle" });
@@ -453,18 +497,15 @@ function drawStage(scene, targetCanvas = els.canvas) {
   }
 
   if (scene.camera === "gavel") {
-    // Radial sky-blue & white impact stripes
+    // Clean dark courtroom close-up backdrop (no cartoon rays or starbursts)
     const cx = w * 0.5;
     const cy = h * 0.52;
-    const rays = 24;
-    for (let i = 0; i < rays; i += 1) {
-      ctx.beginPath();
-      ctx.moveTo(cx, cy);
-      ctx.arc(cx, cy, w, (i * Math.PI * 2) / rays, ((i + 1) * Math.PI * 2) / rays);
-      ctx.closePath();
-      ctx.fillStyle = i % 2 === 0 ? "#58b8ff" : "#ffffff";
-      ctx.fill();
-    }
+    const bgGrad = ctx.createRadialGradient(cx, cy, 40, cx, cy, w * 0.6);
+    bgGrad.addColorStop(0, "#1d3560");
+    bgGrad.addColorStop(0.55, "#0d1a34");
+    bgGrad.addColorStop(1, "#060b18");
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, w, h);
     // Sounding block & wooden gavel head
     ctx.fillStyle = "#6e3e1c";
     ctx.beginPath();
@@ -574,30 +615,7 @@ function drawStage(scene, targetCanvas = els.canvas) {
   ctx.fillStyle = "#d9a05b";
   ctx.fillRect(0, deskY, w, 6);
 
-  // On desk_slam, draw hands planted firmly ON TOP of the foreground oak desk!
-  if (scene.pose === "desk_slam" || scene.pose === "desk_slam_idle") {
-    ctx.fillStyle = "#f4c9a2";
-    ctx.strokeStyle = "#3a1e0a";
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.ellipse(w * 0.42, deskY + 12, 32, 14, -0.1, 0, Math.PI * 2);
-    ctx.ellipse(w * 0.58, deskY + 12, 32, 14, 0.1, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-    if (scene.pose === "desk_slam") {
-      // Impact shock arcs radiating from the desk slam
-      ctx.strokeStyle = "#ffffff";
-      ctx.lineWidth = 4;
-      for (const side of [-1, 1]) {
-        ctx.beginPath();
-        ctx.moveTo(w * 0.5 + side * 78, deskY + 4);
-        ctx.lineTo(w * 0.5 + side * 124, deskY - 22);
-        ctx.moveTo(w * 0.5 + side * 86, deskY + 20);
-        ctx.lineTo(w * 0.5 + side * 136, deskY + 8);
-        ctx.stroke();
-      }
-    }
-  }
+  // Desk slams rely on character lean + sprite + subtle screen shake (no floating hands or cartoon arcs).
 }
 
 function drawCharacter(ctx, w, h, scene) {
@@ -824,6 +842,9 @@ function renderBeat(index) {
         audio.playSfx("verdict_fanfare", { verdict: "NOT_GUILTY" });
         typeDialogue(beat);
       });
+    } else if (beat.hide_dialogue_box) {
+      els.confettiLayer.hidden = !beat.confetti;
+      els.dialogueWrap.hidden = true;
     } else {
       els.confettiLayer.hidden = !beat.confetti;
       els.dialogueWrap.hidden = false;

@@ -20,9 +20,9 @@ Open [http://127.0.0.1:8787/assets/showcase.html](http://127.0.0.1:8787/assets/s
 
 ## Included
 
-- **6-layer 16:9 stage & HUD** (`references/tokens.css`, `references/components.css`) — 7 camera angles, oak-bench sprite sandwiching, whip-pans, Witness Testimony exit fade, 5 ink colors, `Testimony` pill, 10-segment Penalty Gauge, opposite-side Evidence Popup, spiky callout starbursts, two-beat Verdict slam, 8-slot Court Record modal, and Case Select Hub.
-- **Choreography & dialogue rules** (`references/choreography-and-audio.md`, `references/dialogue-craft.md`) — 7-stage trial arc, 6 desk-slam triggers + anti-spam rules, Witness Testimony Press/Present lock, 21-pose `*_idle` mouth-stop + frame-0 GIF replay, and cast voice rules (5 prosecutors, 5 witnesses).
-- **Zero-dependency WebAudio engine** (`assets/aa-audio.js`) — 42 SFX synths, strict character voice isolation, 12 procedural BGM tracks, RMS loudness leveling, seamless loop trimming/crossfading, and `20ms` hard stops.
+- **6-layer 16:9 stage & HUD** (`references/tokens.css`, `references/components.css`) — 7 camera angles, oak-bench sprite sandwiching, whip-pans, Witness Testimony exit fade, 4-frame stitched gavel cutaway (zero cartoon placeholder FX), 5 ink colors, `Testimony` pill, 10-segment Penalty Gauge, opposite-side Evidence Popup + top-left Added Exhibit card, spiky callout starbursts, two-beat Verdict slam, 8-slot Court Record modal, and auto-cropped unique-cast Case Select Hub.
+- **Choreography & dialogue rules** (`references/choreography-and-audio.md`, `references/dialogue-craft.md`) — 7-stage trial arc, single gavel opening & verdict, 3-beat `crowd roar → 3× gavel → "Order!"` uproar sequence, 6 desk-slam triggers + anti-spam rules, Witness Testimony Press/Present lock, 21-pose `*_idle` mouth-stop + safe `blob:` frame-0 GIF replay, and cast voice rules (5 prosecutors, 5 witnesses).
+- **Zero-dependency WebAudio engine** (`assets/aa-audio.js`) — 42 SFX synths, critical SFX preloading + fetch-drift lockstep (`0s, 0.34s, 0.68s` triple gavel), strict character voice isolation, 12 procedural BGM tracks, RMS loudness leveling, seamless loop trimming/crossfading, and `20ms` hard stops.
 - **Strict-CSP showcase** (`assets/showcase.html`) — 12-beat mini-trial, Desk Slam / Callout / Verdict triggers, Court Record modal, Case Select Hub, and SFX/BGM soundboards.
 
 ## What You Need to Bring

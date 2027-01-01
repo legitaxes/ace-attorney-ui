@@ -59,8 +59,9 @@ export const DEFAULT_SFX_VOLUME = 0.42;
 export const DEFAULT_BGM_VOLUME = 0.42;
 export const BGM_HARD_STOP_SEC = 0.02;
 export const TYPEWRITER_DEBOUNCE_MS = 55;
-export const GAVEL_TRIPLE_OFFSETS_SEC = [0, 0.21, 0.42];
+export const GAVEL_TRIPLE_OFFSETS_SEC = [0, 0.34, 0.68];
 export const VOICE_CALLOUT_GAIN_MULTIPLIER = 0.95;
+const CRITICAL_PRELOAD_SFX = ["gavel", "desk_slam", "evidence_added", "verdict_slam"];
 
 export const SFX_GAIN_MULTIPLIER = {
   gallery_murmur: 0.34,
@@ -487,6 +488,16 @@ export class CourtroomAudio {
     for (const [slot, url] of Object.entries(slotUrlMap)) {
       if (typeof url === "string" && url.trim()) this.manifestAudio[slot] = url.trim();
     }
+    this._preloadCriticalSfx();
+  }
+
+  _preloadCriticalSfx() {
+    if (this.disposed) return;
+    for (const slot of CRITICAL_PRELOAD_SFX) {
+      if (this.manifestAudio[slot] && !this.decodedBuffers.has(slot)) {
+        this._loadCustomBuffer(slot).catch(() => {});
+      }
+    }
   }
 
   async _loadCustomBuffer(slot) {
@@ -578,19 +589,30 @@ export class CourtroomAudio {
 
     const baseGain = typeof opts.gain === "number" ? opts.gain : 1.0;
     const gainVal = baseGain * getSfxGainMultiplier(slot);
+    const delaySec = typeof opts.delaySec === "number" && Number.isFinite(opts.delaySec)
+      ? Math.max(0, opts.delaySec)
+      : 0;
+    const fetchStartMs = typeof performance !== "undefined" && typeof performance.now === "function"
+      ? performance.now()
+      : Date.now();
 
     const customMatch = this._resolveCustomSfxSlot(slot);
     if (customMatch) {
       const buf = this.decodedBuffers.get(customMatch.resolved)
         || (await this._loadCustomBuffer(customMatch.resolved));
       if (buf && !this.disposed && !this.sfxMuted) {
+        const nowMs = typeof performance !== "undefined" && typeof performance.now === "function"
+          ? performance.now()
+          : Date.now();
+        const elapsedFetchSec = Math.max(0, (nowMs - fetchStartMs) / 1000);
         if (customMatch.repeatTriple) {
           const strikeWeights = [1.0, 0.96, 1.02];
           GAVEL_TRIPLE_OFFSETS_SEC.forEach((offsetSec, idx) => {
-            this._playDecodedBuffer(ctx, buf, offsetSec, gainVal * (strikeWeights[idx] || 1.0));
+            const strikeDelay = Math.max(0, delaySec + offsetSec - elapsedFetchSec);
+            this._playDecodedBuffer(ctx, buf, strikeDelay, gainVal * (strikeWeights[idx] || 1.0));
           });
         } else {
-          this._playDecodedBuffer(ctx, buf, 0, gainVal);
+          this._playDecodedBuffer(ctx, buf, Math.max(0, delaySec - elapsedFetchSec), gainVal);
         }
         return;
       }
@@ -599,7 +621,7 @@ export class CourtroomAudio {
     const outGain = ctx.createGain();
     outGain.gain.value = gainVal;
     outGain.connect(this.sfxGain);
-    this._playSynthSfx(slot, ctx.currentTime, outGain, opts);
+    this._playSynthSfx(slot, ctx.currentTime + delaySec, outGain, opts);
   }
 
   _playSynthSfx(slot, now, out, opts) {

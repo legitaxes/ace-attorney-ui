@@ -77,14 +77,14 @@ ace-attorney-trilogy-pack.zip
 │   ├── guilty_word.png          # Right-beat "Guilty" word for two-beat verdict slam
 │   ├── continuance.png          # CONTINUANCE verdict stamp
 │   ├── speedlines.gif           # Optional anime speed-lines overlay
-│   └── gavel_impact.png         # Optional radial blue/white gavel impact burst
+│   └── gavel_impact.png         # Deprecated/unused (gavel slams rely strictly on the 4-frame stitched strip + subtle screen shake)
 ├── sfx/                         # Aliases: sounds/, se/, voices/, audio/ (42 slots)
 │   ├── typewriter.wav           # aliases: sfx-typewriter
 │   ├── blip_male.wav            # aliases: sfx-blipmale, blipmale, male_blip
 │   ├── blip_female.wav          # aliases: sfx-blipfemale, blipfemale, female_blip
 │   ├── blip_judge.wav           # falls back to blip_male
-│   ├── gavel.mp3                # aliases: sfx-gavel, gavel1, gavel_single
-│   ├── gavel_triple.mp3         # aliases: sfx-gavel3, gavel_3, triple_gavel (falls back to 3x gavel)
+│   ├── gavel.mp3                # aliases: sfx-gavel, gavel1, gavel_single (real ~0.26s wooden knock)
+│   ├── gavel_triple.mp3         # Optional (omit misnamed ~0.97s gunshot sfx-gavel3.wav rips so engine cleanly repeats 3x gavel at 0s/0.34s/0.68s)
 │   ├── desk_slam.mp3            # aliases: sfx-deskslam, deskslam, slam
 │   ├── objection.mp3            # generic (never substituted for named character)
 │   ├── hold_it.mp3              # generic (never substituted for named character)

@@ -11,7 +11,7 @@ Use this guide alongside `references/choreography-and-audio.md` when authoring s
 Case 1 opens with crisp, procedural dignity before any fireworks begin. Follow this exact order of benches:
 
 1. **Black-Screen Intro Stamp (`intro_stamp`):** 3 centered green lines (`Date & Time` / `District Court` / `Courtroom No. X`), `hide_nameplate: true`, `typewriter` SFX, silence.
-2. **Wide Establishing Shot + Gavel:** Crowd murmur (`gallery_murmur`) cut cleanly by Judge gavel (`gavel`).
+2. **Wide Establishing Shot + Single Gavel:** Crowd murmur (`gallery_murmur`) cut cleanly by a silent single Judge gavel cutaway (`camera: "gavel"`, `sfx: "gavel"`, `hide_dialogue_box: true`). Never play `"Order! Order! Order in the court!"` or `gavel_triple` at the start of a trial.
 3. **Judge Call to Order:** Short, formal — `"Court is now in session for the trial of <subject>."`
 4. **Prosecution Ready FIRST, Defense Ready SECOND:**
    - Prosecutor: `"The prosecution is ready, Your Honor."` (brisk, composed, no catchphrase spam yet).
@@ -92,7 +92,7 @@ Do **not** run the exact same 10-beat Press -> Object -> Amend template on every
    - **Early catch:** Flustered evasion (`"I... er... well, I... Gee, that's a really good question!"`).
    - **Mid catch:** Sweating panic (`"Gah!!! I... well... urk!"` -> `"Aah! W-wait! I remember now!"`).
    - **Late catch:** Defensive lash-out (`"Whaa!? Y-you with your 'objections,' and your 'evidence'..."` -> `"Ngh... grrrah!"`).
-   - **Final knockout:** Total speechless collapse (`"Ngh! ...!"`) -> Judge bangs gavel (`"O-order! Order, I say!"`).
+   - **Final knockout:** Total speechless collapse (`"Ngh! ...!"`) -> Crowd goes wild (`camera: "wide"`, `sfx: "gallery_murmur"`, `loop_sfx: true`, `hide_dialogue_box: true`) -> 3x gavel cutaway (`camera: "gavel"`, `sfx: "gavel_triple"`, `hide_dialogue_box: true`) -> Judge at bench (`"Order! Order! Order in the court!"`).
 
 ---
 
@@ -118,9 +118,11 @@ The defining Ace Attorney catharsis happens right when Phoenix seems to have won
 5. **Decisive `TAKE THAT!` Evidence Slam (`bgm: "stop"` -> `bgm_pursuit`):**
    - **Reserve `TAKE THAT!` for this climactic knockout blow** (use `HOLD IT!` for presses and `OBJECTION!` for mid-trial contradictions so `TAKE THAT!` retains peak impact).
    - Phoenix delivers the clean, devastating synthesis + one crisp closer (`"Proof enough for you?"`).
-6. **Collapse & Gavel:**
+6. **Collapse, Crowd Uproar & Triple Gavel:**
    - Witness breaks down (`"Ngh! ...!"` / breakdown sprite + `damage`).
-   - Judge bangs gavel (`gavel_triple`): `"O-order! Order, I say!"`
+   - Crowd goes wild (`camera: "wide"`, `sfx: "gallery_murmur"`, `loop_sfx: true`, `bgm: "stop"`, `hide_dialogue_box: true`).
+   - Judge bangs gavel 3x (`camera: "gavel"`, `sfx: "gavel_triple"`, `hide_dialogue_box: true`), immediately silencing the gallery.
+   - Cut to Judge sternly at bench (`camera: "judge"`, `pose: "gavel"`): `"Order! Order! Order in the court!"`
 
 *(For guilty / blocked trials where the defense truly loses on verified defects, mirror the tension: Phoenix tries a last-ditch plea or Mia warns him the evidence is airtight, Prosecutor lands the final `OBJECTION!`/`TAKE THAT!` sealing the case, and Phoenix concedes with a grim `(Dammit... the evidence is airtight. We can't ship this.)`.)*
 
@@ -138,7 +140,7 @@ Case 1's ending breathes for 4–6 quiet, dignified beats after the breakdown be
 2. **Canonical Pre-Stamp Lead-In (NO verdict word in spoken text!):**
    - `NOT GUILTY`: `"At this point, this is only a formality, but... This court finds the <target>..."`
    - `GUILTY` / `CONTINUANCE`: `"The evidence is clear. This court finds the <target>..."`
-3. **Silent Gavel Cutaway (`camera: "gavel"`, `hide_dialogue_box: true`, `sfx: "gavel_triple"`).**
+3. **Silent Single Gavel Cutaway (`camera: "gavel"`, `hide_dialogue_box: true`, `sfx: "gavel"`).**
 4. **Pure Silent Verdict Stamp (`verdict_slam_parts`, `hide_dialogue_box: true`, `text: ""`):**
    - Giant `"Not"` / `"Guilty"` (or `"Guilty"` / `"Continuance"`) slams with **zero** dialogue box or Judge text.
 5. **Exact Adjournment Line (after stamp completes):**
